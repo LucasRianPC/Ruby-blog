@@ -1,0 +1,18 @@
+<div class="mt-1 mb-4 d-flex justify-content-start">
+  <%= link_to posts_path, class: "btn btn-outline-primary d-inline-flex align-items-center" do %>
+    <i class="bi bi-arrow-left-circle me-2"></i>
+    Back to posts
+  <% end %>
+</div>
+
+<h2 class="text-muted">
+  <% if @posts.any? %>
+    <%= pluralize(@posts.count, 'reults') %> found:
+  <% else %>
+    No results found
+  <% end %>
+</h2>
+
+<% @posts.each do |post| %>
+  <%= render post %>
+<% end %>

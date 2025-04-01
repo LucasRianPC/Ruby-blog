@@ -1,0 +1,12 @@
+class CommentsController < ApplicationController
+  def create
+    comment = Comment.create!(comments_params)
+
+    redirect_to comment.post, notice: 'your comment has been sent'
+  end
+
+  private
+  def comments_params
+    params.require(:comment).permit(:post_id, :author, :body)
+  end
+end

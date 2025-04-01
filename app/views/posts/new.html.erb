@@ -1,0 +1,14 @@
+<% content_for :title, "New post" %>
+
+<h1>New post</h1>
+
+<%= render "form", post: @post %>
+
+<br>
+
+<div class="mt-1 mb-4 d-flex justify-content-start">
+  <%= link_to posts_path, class: "btn btn-outline-primary d-inline-flex align-items-center" do %>
+    <i class="bi bi-arrow-left-circle me-2"></i>
+    Back to posts
+  <% end %>
+</div>

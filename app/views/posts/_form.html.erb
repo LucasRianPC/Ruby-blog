@@ -1,0 +1,35 @@
+<div class="card bg-light mb-1">
+  <div class="card-body">
+    <%= form_with(model: post, html: { class: 'post-form' }) do |form| %>
+      <% if post.errors.any? %>
+        <div class="alert alert-danger">
+          <h5><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h5>
+          <ul>
+            <% post.errors.each do |error| %>
+              <li><%= error.full_message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= form.label :title, class: "form-label" %>
+        <%= form.text_field :title, required: true, class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :author, class: "form-label" %>
+        <%= form.text_field :author, required: true, class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :body, class: "form-label" %>
+        <%= form.text_area :body, required: true, class: "form-control", rows: 5 %>
+      </div>
+
+      <div class="d-flex justify-content-end">
+        <%= form.submit "Save Post", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
